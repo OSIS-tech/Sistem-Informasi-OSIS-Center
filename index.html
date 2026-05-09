@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSIS Center - Sistem Informasi Digital Organisasi Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00FFB2',
+                        secondary: '#0F172A',
+                        accent: '#10B981',
+                        dark: '#0a0f1a',
+                        darker: '#060a12',
+                        card: 'rgba(15, 23, 42, 0.6)',
+                        border: 'rgba(0, 255, 178, 0.15)'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #00FFB2;
+            --secondary: #0F172A;
+            --accent: #10B981;
+            --dark: #0a0f1a;
+            --darker: #060a12;
+            --glow: 0 0 20px rgba(0, 255, 178, 0.3);
+            --glow-strong: 0 0 40px rgba(0, 255, 178, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 178, 0.1);
+        }
+
+        .glass-strong {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(0, 255, 178, 0.15);
+        }
+
+        /* Neon glow */
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 178, 0.3), 
+                        0 0 40px rgba(0, 255, 178, 0.1);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 255, 178, 0.5),
+                         0 0 20px rgba(0, 255, 178, 0.3);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 178, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 178, 0.6); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scale-in {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .animate-gradient { 
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite; 
+        }
+        .animate-slide-up { animation: slide-up 0.6s ease-out forwards; }
+        .animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+        .animate-scale-in { animation: scale-in 0.4s ease-out forwards; }
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 178, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+        /* Stagger children */
+        .stagger-children > * {
+            opacity: 0;
+            animation: slide-up 0.6s ease-out forwards;
+        }
+        .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+        .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--darker);
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 178, 0.5);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(0, 255, 178, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 178, 0.2);
+        }
+
+        /* Input styles */
+        .input-modern {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(0, 255, 178, 0.15);
+            border-radius: 12px;
+            padding: 0.875rem 1rem;
+            color: #e2e8f0;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .input-modern:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 255, 178, 0.2);
+        }
+        .input-modern::placeholder {
+            color: #64748b;
+        }
+
+        /* Card hover effect */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 255, 178, 0.15);
+            border-color: rgba(0, 255, 178, 0.3);
+        }
+
+        /* Background patterns */
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(0, 255, 178, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 178, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .bg-dots {
+            background-image: radial-gradient(rgba(0, 255, 178, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        .sidebar.collapsed {
+            width: 80px;
+        }
+        .sidebar.collapsed .nav-text {
+            display: none;
+        }
+        .sidebar.collapsed .logo-text {
+            display: none;
+        }
+
+        /* Mobile menu */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        /* Chart bars */
+        .chart-bar {
+            transition: height 0.5s ease;
+        }
+
+        /* Status badges */
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .badge-success {
+            background: rgba(0, 255, 178, 0.15);
+            color: #00FFB2;
+        }
+        .badge-warning {
+            background: rgba(251, 191, 36, 0.15);
+            color: #FBBF24;
+        }
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #EF4444;
+        }
+        .badge-info {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3B82F6;
+        }
+
+        /* Focus states */
+        *:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Hide page initially */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* Dropdown */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+        }
+        .dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Tab indicator */
+        .tab-indicator {
+            position: absolute;
+            bottom: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Toast notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            animation: slide-up 0.3s ease-out;
+        }
+        .toast-success {
+            background: rgba(0, 255, 178, 0.15);
+            border: 1px solid rgba(0, 255, 178, 0.3);
+            color: #00FFB2;
+        }
+        .toast-error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #EF4444;
+        }
+
+        /* Progress ring */
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring circle {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        /* QR Code container */
+        .qr-container {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body class="bg-darker">
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-30 animate-spin-slow">
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="url(#grad1)" stroke-width="0.5" stroke-dasharray="5,5"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="url(#grad1)" stroke-width="0.3" stroke-dasharray="3,3"/>
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00FFB2;stop-opacity:0.5"/>
+                        <stop offset="100%" style="stop-color:#10B981;stop-opacity:0"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landingPage" class="page active">
+        <!-- Navbar -->
+        <nav class="fixed top-0 left-0 right-0 z-50 glass-strong">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 md:h-20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5 text-darker"></i>
+                        </div>
+                        <span class="font-poppins font-bold text-xl text-white">OSIS Center</span>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="#beranda" class="text-gray-300 hover:text-primary transition-colors">Beranda</a>
+                        <a href="#statistik" class="text-gray-300 hover:text-primary transition-colors">Statistik</a>
+                        <a href="#divisi" class="text-gray-300 hover:text-primary transition-colors">Divisi</a>
+                        <a href="#event" class="text-gray-300 hover:text-primary transition-colors">Event</a>
+                        <a href="#galeri" class="text-gray-300 hover:text-primary transition-colors">Galeri</a>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="showPage('loginPage')" class="btn-secondary text-sm hidden sm:block">
+                            Masuk
+                        </button>
+                        <button onclick="showPage('loginPage')" class="btn-primary text-sm">
+                            Dashboard
+                        </button>
+                        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/5">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="beranda" class="relative min-h-screen flex items-center pt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="stagger-children">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            <span class="text-sm text-gray-300">Sistem Digital Organisasi Siswa</span>
+                        </div>
+                        <h1 class="font-poppins text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                            Sistem Informasi Digital
+                            <span class="text-primary neon-text block">Organisasi Siswa Modern</span>
+                        </h1>
+                        <p class="text-gray-400 text-lg mb-8 max-w-xl">
+                            Platform manajemen OSIS terintegrasi dengan fitur absensi digital, manajemen event, dan analitik realtime untuk organisasi siswa yang lebih efisien.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showPage('loginPage')" class="btn-primary flex items-center gap-2">
+                                <i data-lucide="log-in" class="w-5 h-5"></i>
+                                Masuk Dashboard
+                            </button>
+                            <button onclick="scrollToSection('event')" class="btn-secondary flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-5 h-5"></i>
+                                Lihat Event
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative hidden lg:block">
+                        <div class="relative animate-float">
+                            <div class="glass rounded-3xl p-8 neon-glow">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h3 class="font-semibold text-white">Dashboard Overview</h3>
+                                    <span class="badge badge-success">Live</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="glass rounded-xl p-4">
+                                        <div class="text-3xl font-bold text-primary mb-1">156</div>
+                                        <div class="text-sm text-gray-400">Total Anggota</div>
+                                    </div>
+                                    <div class="glass rounded-xl p-4">
+                                        <div class="text-3xl font-bold text-accent mb-1">89%</div>
+                                        <div class="text-sm text-gray-400">Kehadiran</div>
+                                    </div>
+                                    <div class="glass rounded-xl p-4">
+                                        <div class="text-3xl font-bold text-blue-400 mb-1">12</div>
+                                        <div class="text-sm text-gray-400">Event Aktif</div>
+                                    </div>
+                                    <div class="glass rounded-xl p-4">
+                                        <div class="text-3xl font-bold text-amber-400 mb-1">8</div>
+                                        <div class="text-sm text-gray-400">Divisi</div>
+                                    </div>
+                                </div>
+                                <div class="mt-6 h-32 flex items-end gap-2">
+                                    <div class="flex-1 bg-primary/20 rounded-t" style="height: 60%"></div>
+                                    <div class="flex-1 bg-primary/30 rounded-t" style="height: 75%"></div>
+                                    <div class="flex-1 bg-primary/40 rounded-t" style="height: 45%"></div>
+                                    <div class="flex-1 bg-primary/50 rounded-t" style="height: 90%"></div>
+                <div class="flex-1 bg-primary/60 rounded-t" style="height: 65%"></div>
+                                    <div class="flex-1 bg-primary/70 rounded-t" style="height: 80%"></div>
+                                    <div class="flex-1 bg-primary rounded-t" style="height: 95%"></div>
+                                </div>
+                            </div>
+                            <!-- Floating cards -->
+                            <div class="absolute -top-4 -right-4 glass rounded-xl p-3 animate-pulse-glow" style="animation-delay: 0.5s">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                                        <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i>
+                                    </div>
+                                    <span class="text-sm text-white">Absensi Berhasil</span>
+                                </div>
+                            </div>
+                            <div class="absolute -bottom-4 -left-4 glass rounded-xl p-3 animate-float" style="animation-delay: 1s">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center">
+                                        <i data-lucide="bell" class="w-4 h-4 text-amber-400"></i>
+                                    </div>
+                                    <span class="text-sm text-white">3 Notifikasi Baru</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistik" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-poppins text-3xl sm:text-4xl font-bold text-white mb-4">
+                        Statistik Organisasi
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        Data real-time performa dan aktivitas OSIS
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 stagger-children">
+                    <div class="glass rounded-2xl p-6 card-hover text-center">
+                        <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="users" class="w-7 h-7 text-primary"></i>
+                        </div>
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-1" id="statMembers">156</div>
+                        <div class="text-gray-400 text-sm">Total Anggota</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 card-hover text-center">
+                        <div class="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="calendar-check" class="w-7 h-7 text-accent"></i>
+                        </div>
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-1">89%</div>
+                        <div class="text-gray-400 text-sm">Tingkat Kehadiran</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 card-hover text-center">
+                        <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="rocket" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-1">24</div>
+                        <div class="text-gray-400 text-sm">Event Selesai</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 card-hover text-center">
+                        <div class="w-14 h-14 rounded-xl bg-amber-500/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="award" class="w-7 h-7 text-amber-400"></i>
+                        </div>
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-1">12</div>
+                        <div class="text-gray-400 text-sm">Penghargaan</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Announcements Section -->
+        <section class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-12">
+                    <div>
+                        <h2 class="font-poppins text-3xl font-bold text-white mb-2">Pengumuman Terbaru</h2>
+                        <p class="text-gray-400">Informasi penting dari pengurus OSIS</p>
+                    </div>
+                    <button class="btn-secondary mt-4 md:mt-0 text-sm">
+                        Lihat Semua
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="landingAnnouncements">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="event" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-poppins text-3xl sm:text-4xl font-bold text-white mb-4">
+                        Event Mendatang
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        Jangan lewatkan berbagai kegiatan seru dari OSIS
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="landingEvents">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Divisions Section -->
+        <section id="divisi" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-poppins text-3xl sm:text-4xl font-bold text-white mb-4">
+                        Struktur Divisi OSIS
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        11 divisi yang bekerja sama untuk kemajuan organisasi
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" id="divisionsGrid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="galeri" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-poppins text-3xl sm:text-4xl font-bold text-white mb-4">
+                        Galeri Kegiatan
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        Dokumentasi momen berharga bersama OSIS
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="galleryGrid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+      <footer class="border-t border-border py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="md:col-span-2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                                <i data-lucide="users" class="w-5 h-5 text-darker"></i>
+                            </div>
+                            <span class="font-poppins font-bold text-xl text-white">OSIS Center</span>
+                        </div>
+                        <p class="text-gray-400 mb-4 max-w-md">
+                            Sistem Informasi Digital Organisasi Siswa Modern. Mengelola organisasi dengan lebih efisien dan transparan.
+                        </p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/10 transition-colors">
+                                <i data-lucide="instagram" class="w-5 h-5 text-gray-400"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/10 transition-colors">
+                                <i data-lucide="twitter" class="w-5 h-5 text-gray-400"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/10 transition-colors">
+                                <i data-lucide="youtube" class="w-5 h-5 text-gray-400"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#beranda" class="text-gray-400 hover:text-primary transition-colors">Beranda</a></li>
+                            <li><a href="#statistik" class="text-gray-400 hover:text-primary transition-colors">Statistik</a></li>
+                            <li><a href="#divisi" class="text-gray-400 hover:text-primary transition-colors">Divisi</a></li>
+                            <li><a href="#event" class="text-gray-400 hover:text-primary transition-colors">Event</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-4">Kontak</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-gray-400">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                                sman27.garut@yahoo.com
+                            </li>
+                            <li class="flex items-center gap-2 text-gray-400">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                                (026) 24815796
+                            </li>
+                            <li class="flex items-center gap-2 text-gray-400">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                Jl. Miramareu KM 11 Kp. Legog Jawa, RT.02/RW.03, Karyamukti, Cibalong, Garut Regency, West Java 44176
+                            </li>
+                        </ul>
+                    </div>
+                    </div>
+                <div class="border-t border-border mt-8 pt-8 text-center text-gray-500 text-sm">
+                    2025 OSIS Center. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="w-full max-w-md">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mx-auto mb-4 neon-glow">
+                        <i data-lucide="users" class="w-8 h-8 text-darker"></i>
+                    </div>
+                    <h1 class="font-poppins text-2xl font-bold text-white mb-2">Masuk ke OSIS Center</h1>
+                    <p class="text-gray-400">Kelola organisasi dengan lebih mudah</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 md:p-8">
+                    <form id="loginForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Email</label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                                <input type="email" id="loginEmail" class="input-modern pl-10" placeholder="email@example.com" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Password</label>
+                            <div class="relative">
+                                <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                                <input type="password" id="loginPassword" class="input-modern pl-10 pr-10" placeholder="Masukkan password" required>
+                                <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">
+                                    <i data-lucide="eye" id="eyeIcon" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <label class="flex items-center gap-2 text-gray-400 cursor-pointer">
+                                <input type="checkbox" class="rounded border-border bg-dark text-primary focus:ring-primary">
+                                Ingat saya
+                            </label>
+                            <a href="#" class="text-primary hover:underline">Lupa password?</a>
+                        </div>
+                        <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2">
+                            <i data-lucide="log-in" class="w-5 h-5"></i>
+                            Masuk
+                        </button>
+                        </form>
+
+                    <div class="relative my-6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-border"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-darker text-gray-500">atau</span>
+                        </div>
+                    </div>
+
+                    <button onclick="googleLogin()" class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border border-border hover:bg-white/5 transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        <span class="text-gray-300">Masuk dengan Google</span>
+                    </button>
+                </div>
+
+                <button onclick="showPage('landingPage')" class="mt-6 flex items-center justify-center gap-2 text-gray-400 hover:text-primary mx-auto">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Kembali ke Beranda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page">
+        <div class="flex min-h-screen">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar fixed left-0 top-0 h-screen glass-strong z-40 hidden lg:block">
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="users" class="w-5 h-5 text-darker"></i>
+                        </div>
+                        <span class="font-poppins font-bold text-lg text-white logo-text">OSIS Center</span>
+                    </div>
+                </div>
+
+                <nav class="p-4 space-y-1">
+                    <button onclick="showDashboardTab('overview')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="overview">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </button>
+                    <button onclick="showDashboardTab('attendance')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="attendance">
+                        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                        <span class="nav-text">Absensi</span>
+                    </button>
+                    <button onclick="showDashboardTab('events')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="events">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span class="nav-text">Event</span>
+                    </button>
+                    <button onclick="showDashboardTab('announcements')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="announcements">
+                        <i data-lucide="megaphone" class="w-5 h-5"></i>
+                        <span class="nav-text">Pengumuman</span>
+                    </button>
+                    <button onclick="showDashboardTab('members')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="members">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        <span class="nav-text">Anggota</span>
+                    </button>
+                    <button onclick="showDashboardTab('leaderboard')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="leaderboard">
+                        <i data-lucide="trophy" class="w-5 h-5"></i>
+                        <span class="nav-text">Leaderboard</span>
+                    </button>
+                    <button onclick="showDashboardTab('gallery')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="gallery">
+                        <i data-lucide="image" class="w-5 h-5"></i>
+                        <span class="nav-text">Galeri</span>
+                    </button>
+                    <button onclick="showDashboardTab('settings')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="settings">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                        <span class="nav-text">Pengaturan</span>
+                    </button>
+                </nav>
+
+                <div class="absolute bottom-4 left-4 right-4">
+                    <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition-colors">
+                        <i data-lucide="log-out" class="w-5 h-5"></i>
+                        <span class="nav-text">Keluar</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 lg:ml-[280px]">
+                <!-- Top Bar -->
+                <header class="sticky top-0 z-30 glass-strong border-b border-border">
+                    <div class="flex items-center justify-between px-4 md:px-6 h-16">
+                        <div class="flex items-center gap-4">
+                            <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-white/5">
+                                <i data-lucide="menu" class="w-6 h-6"></i>
+                            </button>
+                            <h1 id="pageTitle" class="font-poppins font-semibold text-lg text-white">Dashboard</h1>
+                        </div>
+
+                      <div class="flex items-center gap-3">
+                            <div class="relative hidden md:block">
+                                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                                <input type="text" placeholder="Cari..." class="input-modern pl-9 pr-4 py-2 text-sm w-48 lg:w-64">
+                            </div>
+
+                            <button class="relative p-2 rounded-lg hover:bg-white/5">
+                                <i data-lucide="bell" class="w-5 h-5 text-gray-400"></i>
+                                <span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+                            </button>
+
+                            <div class="relative">
+                                <button onclick="toggleProfileDropdown()" class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/5">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                                        <span id="userInitial" class="text-sm font-bold text-darker">A</span>
+                                    </div>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 hidden sm:block"></i>
+                                </button>
+
+                                <div id="profileDropdown" class="dropdown-menu glass rounded-xl p-2">
+                                    <div class="px-3 py-2 border-b border-border mb-2">
+                                        <div id="dropdownUserName" class="font-medium text-white">Admin</div>
+                                        <div id="dropdownUserEmail" class="text-sm text-gray-400">admin@osis.com</div>
+                                    </div>
+                                    <button class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 text-left text-gray-300">
+                                        <i data-lucide="user" class="w-4 h-4"></i>
+                                        Profil Saya
+                                    </button>
+                                    <button onclick="showDashboardTab('settings')" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 text-left text-gray-300">
+                                        <i data-lucide="settings" class="w-4 h-4"></i>
+                                        Pengaturan
+                                    </button>
+                                    <button onclick="logout()" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-red-500/10 text-left text-red-400">
+                                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                                        Keluar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Content -->
+                <div class="p-4 md:p-6 pb-24 lg:pb-6">
+                    <!-- Overview Tab -->
+                  <div id="tab-overview" class="dashboard-tab">
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8 stagger-children">
+                            <div class="glass rounded-2xl p-4 md:p-6 card-hover">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                                        <i data-lucide="users" class="w-5 h-5 md:w-6 md:h-6 text-primary"></i>
+                                    </div>
+                                    <span class="badge badge-success text-xs">+12%</span>
+                                </div>
+                                <div class="text-2xl md:text-3xl font-bold text-white mb-1" id="totalMembers">156</div>
+                                <div class="text-gray-400 text-sm">Total Anggota</div>
+                            </div>
+                            <div class="glass rounded-2xl p-4 md:p-6 card-hover">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                                        <i data-lucide="clipboard-check" class="w-5 h-5 md:w-6 md:h-6 text-accent"></i>
+                                    </div>
+                                    <span class="badge badge-success text-xs">89%</span>
+                                </div>
+                                <div class="text-2xl md:text-3xl font-bold text-white mb-1" id="todayAttendance">139</div>
+                                <div class="text-gray-400 text-sm">Hadir Hari Ini</div>
+                            </div>
+                            <div class="glass rounded-2xl p-4 md:p-6 card-hover">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                                        <i data-lucide="calendar" class="w-5 h-5 md:w-6 md:h-6 text-blue-400"></i>
+                                    </div>
+                                    <span class="badge badge-info text-xs">Aktif</span>
+                                </div>
+                                <div class="text-2xl md:text-3xl font-bold text-white mb-1">12</div>
+                                <div class="text-gray-400 text-sm">Event Aktif</div>
+                            </div>
+                            <div class="glass rounded-2xl p-4 md:p-6 card-hover">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
+                                        <i data-lucide="megaphone" class="w-5 h-5 md:w-6 md:h-6 text-amber-400"></i>
+                                    </div>
+                                    <span class="badge badge-warning text-xs">Baru</span>
+                                </div>
+                                <div class="text-2xl md:text-3xl font-bold text-white mb-1">5</div>
+                                <div class="text-gray-400 text-sm">Pengumuman</div>
+                            </div>
+                        </div>
+
+                        <div class="grid lg:grid-cols-3 gap-6 mb-6 md:mb-8">
+                            <!-- Chart -->
+                          <div class="lg:col-span-2 glass rounded-2xl p-4 md:p-6">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h3 class="font-semibold text-white">Statistik Kehadiran Mingguan</h3>
+                                    <select class="bg-dark border border-border rounded-lg px-3 py-1.5 text-sm text-gray-300">
+                                        <option>Minggu Ini</option>
+                                        <option>Bulan Ini</option>
+                                        <option>Tahun Ini</option>
+                                    </select>
+                                </div>
+                                <div class="h-48 md:h-64 flex items-end gap-2 md:gap-4" id="weeklyChart">
+                                    <!-- Chart bars filled by JS -->
+                                </div>
+                                <div class="flex justify-between mt-4 text-xs md:text-sm text-gray-500">
+                                    <span>Sen</span>
+                                    <span>Sel</span>
+                                    <span>Rab</span>
+                                    <span>Kam</span>
+                                    <span>Jum</span>
+                                    <span>Sab</span>
+                                    <span>Min</span>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="glass rounded-2xl p-4 md:p-6">
+                                <h3 class="font-semibold text-white mb-4">Aktivitas Terbaru</h3>
+                                <div class="space-y-4" id="recentActivity">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <!-- Division Stats -->
+                            <div class="glass rounded-2xl p-4 md:p-6">
+                                <h3 class="font-semibold text-white mb-6">Statistik Per Divisi</h3>
+                                <div class="space-y-4" id="divisionStats">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Leaderboard -->
+                            <div class="glass rounded-2xl p-4 md:p-6">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h3 class="font-semibold text-white">Anggota Teraktif</h3>
+                                    <button onclick="showDashboardTab('leaderboard')" class="text-sm text-primary hover:underline">Lihat Semua</button>
+                                </div>
+                                <div class="space-y-3" id="topMembers">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Tab -->
+                    <div id="tab-attendance" class="dashboard-tab hidden">
+                        <div class="glass rounded-2xl p-4 md:p-6 mb-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                                <h3 class="font-semibold text-white text-lg">Sistem Absensi</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="showAttendanceModal('qr')" class="btn-primary text-sm flex items-center gap-2">
+                                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                                        QR Code
+                                    </button>
+                                    <button onclick="showAttendanceModal('token')" class="btn-secondary text-sm flex items-center gap-2">
+                                        <i data-lucide="key" class="w-4 h-4"></i>
+                                        Token
+                                    </button>
+                                    <button onclick="showAttendanceModal('manual')" class="btn-secondary text-sm flex items-center gap-2">
+                                        <i data-lucide="edit" class="w-4 h-4"></i>
+                                        Manual
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Attendance Type Selection -->
+                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+                                <button class="attendance-type-btn active glass rounded-xl p-4 text-center card-hover" data-type="rapat_rutin">
+                                    <i data-lucide="users" class="w-6 h-6 mx-auto mb-2 text-primary"></i>
+                                    <span class="text-sm text-gray-300">Rapat Rutin</span>
+                                </button>
+                                <button class="attendance-type-btn glass rounded-xl p-4 text-center card-hover" data-type="rapat_mingguan">
+                                    <i data-lucide="calendar-days" class="w-6 h-6 mx-auto mb-2 text-gray-400"></i>
+                                    <span class="text-sm text-gray-400">Rapat Mingguan</span>
+                                </button>
+                                <button class="attendance-type-btn glass rounded-xl p-4 text-center card-hover" data-type="piket">
+                                    <i data-lucide="broom" class="w-6 h-6 mx-auto mb-2 text-gray-400"></i>
+                                    <span class="text-sm text-gray-400">Piket</span>
+                                </button>
+                                <button class="attendance-type-btn glass rounded-xl p-4 text-center card-hover" data-type="pemilahan">
+                                    <i data-lucide="trash-2" class="w-6 h-6 mx-auto mb-2 text-gray-400"></i>
+                                    <span class="text-sm text-gray-400">Pemilahan</span>
+                                </button>
+                                <button class="attendance-type-btn glass rounded-xl p-4 text-center card-hover" data-type="event">
+                                    <i data-lucide="party-popper" class="w-6 h-6 mx-auto mb-2 text-gray-400"></i>
+                                    <span class="text-sm text-gray-400">Event</span>
+                                </button>
+                                <button class="attendance-type-btn glass rounded-xl p-4 text-center card-hover" data-type="panitia">
+                                    <i data-lucide="clipboard-list" class="w-6 h-6 mx-auto mb-2 text-gray-400"></i>
+                                    <span class="text-sm text-gray-400">Panitia</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Attendance Records -->
+                        <div class="glass rounded-2xl p-4 md:p-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                                <h3 class="font-semibold text-white">Riwayat Absensi</h3>
+                                <div class="flex gap-2">
+                                    <select class="input-modern text-sm py-2 w-auto">
+                                        <option>Semua Tipe</option>
+                                        <option>Rapat Rutin</option>
+                                        <option>Piket</option>
+                                        <option>Event</option>
+                                    </select>
+                                    <button class="btn-secondary text-sm flex items-center gap-2">
+                                        <i data-lucide="download" class="w-4 h-4"></i>
+                                        Export
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-border">
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm">Nama</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm hidden md:table-cell">Kelas</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm hidden lg:table-cell">Divisi</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm">Tipe</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm hidden sm:table-cell">Waktu</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attendanceTable">
+                                        <!-- Filled by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            </div>
+                    </div>
+
+                    <!-- Events Tab -->
+                    <div id="tab-events" class="dashboard-tab hidden">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                            <h3 class="font-semibold text-white text-lg">Manajemen Event</h3>
+                            <button onclick="showEventModal()" class="btn-primary text-sm flex items-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                Tambah Event
+                            </button>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="eventsGrid">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Announcements Tab -->
+                    <div id="tab-announcements" class="dashboard-tab hidden">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                            <h3 class="font-semibold text-white text-lg">Manajemen Pengumuman</h3>
+                            <button onclick="showAnnouncementModal()" class="btn-primary text-sm flex items-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                Buat Pengumuman
+                            </button>
+                        </div>
+
+                        <div class="space-y-4" id="announcementsList">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Members Tab -->
+                    <div id="tab-members" class="dashboard-tab hidden">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                            <h3 class="font-semibold text-white text-lg">Manajemen Anggota</h3>
+                            <div class="flex gap-2">
+                                <button onclick="showMemberModal()" class="btn-primary text-sm flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    Tambah Anggota
+                                </button>
+                                <button class="btn-secondary text-sm flex items-center gap-2">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+
+                      <div class="glass rounded-2xl p-4 md:p-6">
+                            <div class="flex flex-col md:flex-row gap-4 mb-6">
+                                <div class="relative flex-1">
+                                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                                    <input type="text" id="memberSearch" placeholder="Cari anggota..." class="input-modern pl-9" oninput="searchMembers()">
+                                </div>
+                                <select class="input-modern w-full md:w-auto" onchange="filterMembers(this.value)">
+                                    <option value="">Semua Divisi</option>
+                                    <option value="ketua">Ketua OSIS</option>
+                                    <option value="wakil">Wakil Ketua</option>
+                                    <option value="sekretaris">Sekretaris</option>
+                                    <option value="bendahara">Bendahara</option>
+                                  <option value="anggota">Anggota</option>
+                                </select>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-border">
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm">Anggota</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm hidden md:table-cell">Kelas</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm hidden lg:table-cell">Divisi</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm hidden md:table-cell">Jabatan</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm hidden sm:table-cell">Kehadiran</th>
+                                            <th class="text-left py-3 px-4 text-gray-400 font-medium text-sm">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="membersTable">
+                                        <!-- Filled by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Tab -->
+                    <div id="tab-leaderboard" class="dashboard-tab hidden">
+                        <div class="glass rounded-2xl p-4 md:p-6 mb-6">
+                            <h3 class="font-semibold text-white text-lg mb-6">Papan Peringkat Anggota</h3>
+                            
+                            <!-- Top 3 -->
+                            <div class="grid grid-cols-3 gap-4 mb-8">
+                                <div class="text-center order-1">
+                                    <div class="w-16 h-16 md:w-20 md:h-20 mx-auto rounded-full bg-gradient-to-br from-gray-400 to-gray-500 flex items-center justify-center mb-3 ring-4 ring-gray-400/30">
+                                        <span class="text-2xl font-bold text-white">2</span>
+                                    </div>
+                                    <div class="font-medium text-white text-sm md:text-base" id="secondName">-</div>
+                                    <div class="text-gray-400 text-xs md:text-sm" id="secondPoints">0 poin</div>
+                                              </div>
+                                              <div class="text-center">
+                                    <div class="w-20 h-20 md:w-24 md:h-24 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mb-3 ring-4 ring-amber-400/30">
+                                        <i data-lucide="crown" class="w-8 h-8 text-white"></i>
+                                    </div>
+                                    <div class="font-medium text-white text-sm md:text-base" id="firstName">-</div>
+                                    <div class="text-amber-400 text-xs md:text-sm" id="firstPoints">0 poin</div>
+                                </div>
+                                <div class="text-center order-3">
+                                    <div class="w-16 h-16 md:w-20 md:h-20 mx-auto rounded-full bg-gradient-to-br from-amber-600 to-amber-700 flex items-center justify-center mb-3 ring-4 ring-amber-600/30">
+                                        <span class="text-2xl font-bold text-white">3</span>
+                                    </div>
+                                    <div class="font-medium text-white text-sm md:text-base" id="thirdName">-</div>
+                                    <div class="text-gray-400 text-xs md:text-sm" id="thirdPoints">0 poin</div>
+                                </div>
+                            </div>
+
+                            <!-- Full Leaderboard -->
+                            <div class="space-y-2" id="leaderboardList">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Tab -->
+                    <div id="tab-gallery" class="dashboard-tab hidden">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                            <h3 class="font-semibold text-white text-lg">Galeri Kegiatan</h3>
+                            <button onclick="showGalleryModal()" class="btn-primary text-sm flex items-center gap-2">
+                                <i data-lucide="upload" class="w-4 h-4"></i>
+                                Upload Media
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="galleryManageGrid">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="tab-settings" class="dashboard-tab hidden">
+                        <div class="max-w-2xl">
+                            <div class="glass rounded-2xl p-4 md:p-6 mb-6">
+                                <h3 class="font-semibold text-white text-lg mb-6">Pengaturan Profil</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                                            <span id="settingsInitial" class="text-2xl font-bold text-darker">A</span>
+                                        </div>
+                                        <button class="btn-secondary text-sm">Ganti Foto</button>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-300 mb-2">Nama Lengkap</label>
+                                            <input type="text" id="settingsName" class="input-modern">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-300 mb-2">Email</label>
+                                            <input type="email" id="settingsEmail" class="input-modern" disabled>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary">Simpan Perubahan</button>
+                                </div>
+                            </div>
+
+                            <div class="glass rounded-2xl p-4 md:p-6 mb-6">
+                                <h3 class="font-semibold text-white text-lg mb-6">Preferensi Tampilan</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-medium text-white">Mode Gelap</div>
+                                            <div class="text-sm text-gray-400">Tampilan dark mode default</div>
+                                        </div>
+                                        <button class="w-12 h-6 rounded-full bg-primary relative">
+                                            <span class="absolute right-1 top-1 w-4 h-4 rounded-full bg-darker"></span>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-medium text-white">Notifikasi</div>
+                                            <div class="text-sm text-gray-400">Terima notifikasi push</div>
+                                        </div>
+                                        <button class="w-12 h-6 rounded-full bg-gray-600 relative">
+                                            <span class="absolute left-1 top-1 w-4 h-4 rounded-full bg-gray-400"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass rounded-2xl p-4 md:p-6">
+                                <h3 class="font-semibold text-white text-lg mb-4 text-red-400">Zona Bahaya</h3>
+                                <p class="text-gray-400 text-sm mb-4">Aksi ini tidak dapat dibatalkan. Harap berhati-hati.</p>
+                                <button class="px-4 py-2 rounded-xl border border-red-500/50 text-red-400 hover:bg-red-500/10 transition-colors text-sm">
+                                    Hapus Akun Saya
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Mobile Bottom Navigation -->
+          <nav class="mobile-nav glass-strong border-t border-border lg:hidden">
+                <div class="flex items-center justify-around py-2">
+                    <button onclick="showDashboardTab('overview')" class="flex flex-col items-center gap-1 p-2 text-primary">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        <span class="text-xs">Dashboard</span>
+                    </button>
+                    <button onclick="showDashboardTab('attendance')" class="flex flex-col items-center gap-1 p-2 text-gray-400">
+                        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                        <span class="text-xs">Absensi</span>
+                    </button>
+                    <button onclick="showDashboardTab('events')" class="flex flex-col items-center gap-1 p-2 text-gray-400">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span class="text-xs">Event</span>
+                    </button>
+                    <button onclick="showDashboardTab('members')" class="flex flex-col items-center gap-1 p-2 text-gray-400">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        <span class="text-xs">Anggota</span>
+                    </button>
+                    <button onclick="showDashboardTab('settings')" class="flex flex-col items-center gap-1 p-2 text-gray-400">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                        <span class="text-xs">Lainnya</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendanceModal" class="modal-overlay">
+        <div class="modal-content glass rounded-2xl p-6 w-full max-w-md mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h3 id="attendanceModalTitle" class="font-semibold text-white text-lg">Absensi QR Code</h3>
+                <button onclick="closeModal('attendanceModal')" class="p-2 rounded-lg hover:bg-white/5">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-400"></i>
+                </button>
+            </div>
+            <div id="attendanceModalContent">
+                <!-- Content filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal-overlay">
+        <div class="modal-content glass rounded-2xl p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-semibold text-white text-lg">Tambah Event Baru</h3>
+                <button onclick="closeModal('eventModal')" class="p-2 rounded-lg hover:bg-white/5">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-400"></i>
+                </button>
+            </div>
+            <form id="eventForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-300 mb-2">Nama Event</label>
+                    <input type="text" name="name" class="input-modern" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">Tanggal</label>
+                        <input type="date" name="date" class="input-modern" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">Waktu</label>
+                        <input type="time" name="time" class="input-modern" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-300 mb-2">Lokasi</label>
+                    <input type="text" name="location" class="input-modern" required>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-300 mb-2">Kuota Peserta</label>
+                    <input type="number" name="quota" class="input-modern" required>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-300 mb-2">Deskripsi</label>
+                    <textarea name="description" rows="3" class="input-modern"></textarea>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeModal('eventModal')" class="btn-secondary flex-1">Batal</button>
+                    <button type="submit" class="btn-primary flex-1">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="announcementModal" class="modal-overlay">
+        <div class="modal-content glass rounded-2xl p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-semibold text-white text-lg">Buat Pengumuman</h3>
+                <button onclick="closeModal('announcementModal')" class="p-2 rounded-lg hover:bg-white/5">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-400"></i>
+                </button>
+            </div>
+            <form id="announcementForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-300 mb-2">Judul</label>
+                    <input type="text" name="title" class="input-modern" required>
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-300 mb-2">Isi Pengumuman</label>
+                    <textarea name="content" rows="4" class="input-modern" required></textarea>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" name="pinned" id="pinned" class="rounded border-border bg-dark text-primary focus:ring-primary">
+                    <label for="pinned" class="text-sm text-gray-300">Sematkan pengumuman</label>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeModal('announcementModal')" class="btn-secondary flex-1">Batal</button>
+                    <button type="submit" class="btn-primary flex-1">Publikasikan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Member Modal -->
+    <div id="memberModal" class="modal-overlay">
+        <div class="modal-content glass rounded-2xl p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-semibold text-white text-lg">Tambah Anggota</h3>
+                <button onclick="closeModal('memberModal')" class="p-2 rounded-lg hover:bg-white/5">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-400"></i>
+                </button>
+            </div>
+            <form id="memberForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-300 mb-2">Nama Lengkap</label>
+                    <input type="text" name="name" class="input-modern" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">Kelas</label>
+                        <input type="text" name="class" class="input-modern" placeholder="XII IPA 1" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">No. Absen</label>
+                        <input type="number" name="absen" class="input-modern" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-300 mb-2">Email</label>
+                    <input type="email" name="email" class="input-modern" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-sm text-gray-300 mb-2">Divisi</label>
+                        <select name="division" class="input-modern" required>
+                            <option value="">Pilih Divisi</option>
+                            <option value="Inti">Inti</option>
+                            <option value="Keimanan dan ketaqwaan">Keimanan dan Ketaqwaan</option>
+                            <option value="Budi pekerti/akhlak mulia">Budi Pekerti/Akhlak Mulia</option>
+                            <option value="Wawasan kebangsaan dan bela negara">Wawasan Kebangsaan dan Bela Negara</option>
+                            <option value="Prestasi akademik">Prestasi Akademik</option>
+                            <option value="Demokrasi/kepekaan sosial">Demokrasi/Kepakaan Sosial</option>
+                            <option value="Kreativitas keterampilan dan kewirausahaan">Kreativitas Keterampilan dan Kewirausahaan</option>
+                            <option value="Jasmani dan kesehatan gizi">Jasmani dan Kesehatan Gizi</option>
+                          <option value="Teknologi informasi dan komunikasi">Teknologi Informasi dan Komunikasi</option>
+                          <option value="Sastra dan budaya">Sastra dan Budaya</option>
+                          <option value="Komunikasi bahasa dan sastra inggris">Komunikasi Bahasa dan Sastra Inggris</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">Jabatan</label>
+                        <select name="role" class="input-modern" required>
+                            <option value="Anggota">Anggota</option>
+                            <option value="Ketua Divisi">Ketua Divisi</option>
+                            <option value="Wakil Ketua">Wakil Ketua</option>
+                            <option value="Sekretaris">Sekretaris</option>
+                            <option value="Bendahara">Bendahara</option>
+                            <option value="Ketua OSIS">Ketua OSIS</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeModal('memberModal')" class="btn-secondary flex-1">Batal</button>
+                    <button type="submit" class="btn-primary flex-1">Tambah</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content glass rounded-2xl p-8 w-full max-w-sm mx-4 text-center">
+            <div class="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6 animate-pulse-glow">
+                <i data-lucide="check-circle" class="w-10 h-10 text-primary"></i>
+            </div>
+            <h3 class="font-poppins font-bold text-xl text-white mb-2">Berhasil!</h3>
+            <p id="successMessage" class="text-gray-400 mb-4">Aksi berhasil dilakukan</p>
+            <p id="successQuote" class="text-primary italic text-sm mb-6">"Pemimpin hebat dimulai dari tanggung jawab kecil."</p>
+            <button onclick="closeModal('successModal')" class="btn-primary w-full">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+  <div id="mobileSidebarOverlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden" onclick="closeMobileSidebar()"></div>
+    <div id="mobileSidebar" class="fixed left-0 top-0 h-screen w-72 glass-strong z-50 transform -translate-x-full transition-transform lg:hidden">
+        <div class="p-6 border-b border-border">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i data-lucide="users" class="w-5 h-5 text-darker"></i>
+                    </div>
+                    <span class="font-poppins font-bold text-lg text-white">OSIS Center</span>
+                </div>
+                <button onclick="closeMobileSidebar()" class="p-2 rounded-lg hover:bg-white/5">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+        <nav class="p-4 space-y-1" id="mobileSidebarNav">
+            <!-- Filled by JS -->
+        </nav>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA INITIALIZATION
+        // ==========================================
+        
+        const quotes = [
+            "Pemimpin hebat dimulai dari tanggung jawab kecil.",
+            "Terima kasih sudah berkontribusi hari ini.",
+            "Konsistensi adalah kunci kesuksesan.",
+            "Bersama kita bisa lebih baik.",
+            "Setiap langkah kecil adalah kemajuan.",
+            "Kerja keras hari ini, hasil gemilang esok.",
+            "Organisasi yang kuat dimulai dari anggota yang peduli.",
+            "Disiplin adalah fondasi prestasi."
+        ];
+
+        const divisions = [
+            { id: 'inti', name: 'Inti', icon: 'star', color: 'primary', members: 11 },
+            { id: 'Keimanan dan ketaqwaan', name: 'Keimanan dan ketaqwaan', icon: 'heart', color: 'accent', members: 20 },
+            { id: 'Budi pekerti/akhlak mulia', name: 'Budi pekerti/akhlak mulia', icon: 'book-open', color: 'blue-400', members: 18 },
+            { id: 'Wawasan kebangsaan dan bela negara', name: 'Wawasan kebangsaan dan bela negara', icon: 'trophy', color: 'amber-400', members: 22 },
+            { id: 'Prestasi akademik', name: 'Prestasi akademik', icon: 'piala', color: 'purple-400', members: 25 },
+            { id: 'Demokrasi/kepekaan sosial', name: 'Demokrasi/kepekaan sosial', icon: 'lightbulb', color: 'pink-400', members: 20 },
+            { id: 'Kreativitas keterampilan dan kewirausahaan', name: 'Kreativitas keterampilan dan kewirausahaan', icon: 'heart-handshake', color: 'teal-400', members: 23 },
+            { id: 'Jasmani dan kesehatan gizi', name: 'Jasmani dan kesehatan gizi', icon: 'HeartPulse', color: 'red-400', members: 23 }
+{ id: 'Sastra dan budaya', name: 'Sastra dan budaya', icon: 'Theater', color: 'red-400', members: 23 }
+{ id: 'Teknologi informasi dan komunikasi', name: 'Teknologi informasi dan komunikasi', icon: 'Laptop', color: 'red-400', members: 23 }
+{ id: 'Komunikasi bahasa dan sastra inggris', name: 'Komunikasi bahasa dan sastra inggris', icon: 'Languages', color: 'red-400', members: 23 }
+        ];
+
+        const defaultMembers = [
+          { id: 1, name: 'Ahmad Rizky', class: 'XII IPA 1', email: 'ahmad@osis.com', division: 'Inti', role: 'Ketua OSIS', attendance: 95, points: 450, status: 'active' },
+            { id: 2, name: 'Siti Nurhaliza', class: 'XII IPA 2', email: 'siti@osis.com', division: 'Inti', role: 'Wakil Ketua', attendance: 92, points: 420, status: 'active' },
+            { id: 3, name: 'Budi Santoso', class: 'XII IPS 1', email: 'budi@osis.com', division: 'Inti', role: 'Sekretaris', attendance: 88, points: 380, status: 'active' },
+            { id: 4, name: 'Dewi Lestari', class: 'XII IPA 3', email: 'dewi@osis.com', division: 'Inti', role: 'Bendahara', attendance: 90, points: 400, status: 'active' },
+            { id: 5, name: 'Eko Prasetyo', class: 'XI IPA 1', email: 'eko@osis.com', division: 'Sosial', role: 'Ketua Divisi', attendance: 85, points: 350, status: 'active' },
+            { id: 6, name: 'Fitri Handayani', class: 'XI IPA 2', email: 'fitri@osis.com', division: 'Akademik', role: 'Ketua Divisi', attendance: 87, points: 360, status: 'active' },
+            { id: 7, name: 'Gunawan Wibowo', class: 'XI IPS 1', email: 'gunawan@osis.com', division: 'Olahraga', role: 'Ketua Divisi', attendance: 82, points: 320, status: 'active' },
+            { id: 8, name: 'Hana Pertiwi', class: 'XI IPA 3', email: 'hana@osis.com', division: 'Kesenian', role: 'Ketua Divisi', attendance: 89, points: 370, status: 'active' },
+            { id: 9, name: 'Irwan Setiawan', class: 'X IPA 1', email: 'irwan@osis.com', division: 'Sosial', role: 'Anggota', attendance: 78, points: 280, status: 'active' },
+            { id: 10, name: 'Julia Anggraini', class: 'X IPA 2', email: 'julia@osis.com', division: 'Akademik', role: 'Anggota', attendance: 80, points: 290, status: 'active' }
+        ];
+
+        const defaultEvents = [
+            { id: 1, name: 'Rapat Koordinasi Bulanan', date: '2025-01-20', time: '14:00', location: 'Aula Sekolah', quota: 50, registered: 42, status: 'upcoming', description: 'Rapat koordinasi rutin bulanan seluruh pengurus OSIS' },
+            { id: 2, name: 'Bakti Sosial Desa', date: '2025-01-25', time: '07:00', location: 'Desa Sukamaju', quota: 30, registered: 30, status: 'full', description: 'Kegiatan bakti sosial dan pembagian sembako' },
+            { id: 3, name: 'Lomba Cerdas Cermat', date: '2025-02-01', time: '08:00', location: 'Gedung Olahraga', quota: 100, registered: 75, status: 'upcoming', description: 'Lomba cerdas cermat antar kelas' },
+            { id: 4, name: 'Workshop Leadership', date: '2025-02-10', time: '13:00', location: 'Rangkaian Room', quota: 40, registered: 25, status: 'upcoming', description: 'Workshop kepemimpinan untuk pengurus OSIS' }
+        ];
+
+        const defaultAnnouncements = [
+            { id: 1, title: 'Pendaftaran Event Bakti Sosial Dibuka', content: 'Pendaftaran untuk kegiatan bakti sosial di Desa Sukamaju sudah dibuka. Segera daftarkan diri kalian melalui menu Event.', date: '2025-01-18', pinned: true, author: 'Ketua OSIS' },
+            { id: 2, title: 'Rapat Koordinasi Mingguan', content: 'Rapat koordinasi mingguan akan dilaksanakan setiap hari Jumat pukul 15.00 di Ruang OSIS. Kehadiran wajib untuk seluruh pengurus.', date: '2025-01-17', pinned: false, author: 'Sekretaris' },
+            { id: 3, title: 'Update Struktur Organisasi', content: 'Struktur organisasi OSIS periode 2024/2025 sudah diperbarui. Silakan cek di menu Divisi untuk informasi lengkap.', date: '2025-01-15', pinned: false, author: 'Admin' }
+        ];
+
+        const defaultGallery = [
+            { id: 1, title: 'Upacara Bendera', date: '2025-01-15', image: 'gallery1' },
+            { id: 2, title: 'Rapat Koordinasi', date: '2025-01-14', image: 'gallery2' },
+            { id: 3, title: 'Bakti Sosial', date: '2025-01-10', image: 'gallery3' },
+            { id: 4, title: 'Lomba 17 Agustus', date: '2024-08-17', image: 'gallery4' },
+            { id: 5, title: 'Class Meeting', date: '2024-12-20', image: 'gallery5' },
+            { id: 6, title: 'Seminar Pemuda', date: '2024-10-28', image: 'gallery6' }
+        ];
+
+        const defaultAttendance = [
+            { id: 1, memberId: 1, name: 'Ahmad Rizky', class: 'XII IPA 1', division: 'Inti', type: 'rapat_rutin', time: '07:15', date: '2025-01-18', status: 'hadir' },
+            { id: 2, memberId: 2, name: 'Siti Nurhaliza', class: 'XII IPA 2', division: 'Inti', type: 'rapat_rutin', time: '07:20', date: '2025-01-18', status: 'hadir' },
+            { id: 3, memberId: 3, name: 'Budi Santoso', class: 'XII IPS 1', division: 'Inti', type: 'rapat_rutin', time: '07:35', date: '2025-01-18', status: 'telat' },
+            { id: 4, memberId: 4, name: 'Dewi Lestari', class: 'XII IPA 3', division: 'Inti', type: 'rapat_rutin', time: '07:10', date: '2025-01-18', status: 'hadir' },
+            { id: 5, memberId: 5, name: 'Eko Prasetyo', class: 'XI IPA 1', division: 'Sosial', type: 'piket', time: '06:45', date: '2025-01-18', status: 'hadir' }
+        ];
+
+        const adminUser = {
+            email: 'koordinatordaerahwilayahxi@gmail.com',
+            password: 'OSSTAR25SMAN27',
+            name: 'Super Admin',
+            role: 'Super Admin'
+        };
+
+      // ==========================================
+        // STATE MANAGEMENT
+        // ==========================================
+        
+        let currentUser = null;
+        let currentAttendanceType = 'rapat_rutin';
+        
+        // Initialize data from localStorage or use defaults
+        function initData() {
+            if (!localStorage.getItem('osisMembers')) {
+                localStorage.setItem('osisMembers', JSON.stringify(defaultMembers));
+            }
+            if (!localStorage.getItem('osisEvents')) {
+                localStorage.setItem('osisEvents', JSON.stringify(defaultEvents));
+            }
+            if (!localStorage.getItem('osisAnnouncements')) {
+                localStorage.setItem('osisAnnouncements', JSON.stringify(defaultAnnouncements));
+            }
+            if (!localStorage.getItem('osisGallery')) {
+                localStorage.setItem('osisGallery', JSON.stringify(defaultGallery));
+            }
+            if (!localStorage.getItem('osisAttendance')) {
+                localStorage.setItem('osisAttendance', JSON.stringify(defaultAttendance));
+            }
+        }
+
+        function getData(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function setData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // ==========================================
+        // PAGE NAVIGATION
+        // ==========================================
+        
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'dashboardPage') {
+                lucide.createIcons();
+                updateDashboardData();
+            } else if (pageId === 'landingPage') {
+                lucide.createIcons();
+                initLandingPage();
+              }
+        }
+
+        function showDashboardTab(tabId) {
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            
+            // Update active state
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('bg-primary/10', 'text-primary');
+                item.classList.add('text-gray-400');
+            });
+            const activeNav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+            if (activeNav) {
+                activeNav.classList.add('bg-primary/10', 'text-primary');
+                activeNav.classList.remove('text-gray-400');
+            }
+            
+            // Update page title
+            const titles = {
+                'overview': 'Dashboard',
+                'attendance': 'Absensi',
+                'events': 'Event',
+                'announcements': 'Pengumuman',
+                'members': 'Anggota',
+                'leaderboard': 'Leaderboard',
+                'gallery': 'Galeri',
+                'settings': 'Pengaturan'
+            };
+            document.getElementById('pageTitle').textContent = titles[tabId] || 'Dashboard';
+            
+            // Load tab-specific data
+            lucide.createIcons();
+            loadTabData(tabId);
+        }
+
+        function loadTabData(tabId) {
+            switch(tabId) {
+                case 'attendance':
+                    renderAttendanceTable();
+                    break;
+                case 'events':
+                    renderEventsGrid();
+                    break;
+                case 'announcements':
+                    renderAnnouncementsList();
+                    break;
+                case 'members':
+                    renderMembersTable();
+                break;
+                case 'leaderboard':
+                    renderLeaderboard();
+                    break;
+                case 'gallery':
+                    renderGalleryManage();
+                    break;
+            }
+        }
+
+        // ==========================================
+        // AUTHENTICATION
+        // ==========================================
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Check admin credentials
+            if (email === adminUser.email && password === adminUser.password) {
+                currentUser = { ...adminUser, isAdmin: true };
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showToast('Login berhasil! Selamat datang, ' + currentUser.name, 'success');
+                updateUserUI();
+                showPage('dashboardPage');
+                return;
+            }
+            
+            // Check member credentials
+            const members = getData('osisMembers');
+            const member = members.find(m => m.email === email);
+            if (member) {
+                currentUser = { ...member, isAdmin: false };
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showToast('Login berhasil! Selamat datang, ' + member.name, 'success');
+                updateUserUI();
+                showPage('dashboardPage');
+                return;
+            }
+            
+            showToast('Email atau password salah', 'error');
+        });
+
+        function googleLogin() {
+            // Simulate Google login
+            currentUser = {
+                name: 'Demo User',
+                email: 'demo@gmail.com',
+                role: 'Anggota',
+              isAdmin: false
+            };
+            sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+            showToast('Login dengan Google berhasil!', 'success');
+            updateUserUI();
+            showPage('dashboardPage');
+        }
+
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem('currentUser');
+            showToast('Berhasil logout', 'success');
+            showPage('landingPage');
+        }
+
+        function updateUserUI() {
+            if (currentUser) {
+                const initial = currentUser.name.charAt(0).toUpperCase();
+                document.getElementById('userInitial').textContent = initial;
+                document.getElementById('dropdownUserName').textContent = currentUser.name;
+                document.getElementById('dropdownUserEmail').textContent = currentUser.email;
+                document.getElementById('settingsInitial').textContent = initial;
+                document.getElementById('settingsName').value = currentUser.name;
+                document.getElementById('settingsEmail').value = currentUser.email;
+            }
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('loginPassword');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('profileDropdown');
+            if (!e.target.closest('.relative') && dropdown) {
+                dropdown.classList.remove('active');
+      }
+          });
+
+        // ==========================================
+        // DASHBOARD
+        // ==========================================
+        
+        function updateDashboardData() {
+            const members = getData('osisMembers');
+            const attendance = getData('osisAttendance');
+            const events = getData('osisEvents');
+            const announcements = getData('osisAnnouncements');
+            
+            // Update stats
+            document.getElementById('totalMembers').textContent = members.length;
+            document.getElementById('statMembers').textContent = members.length;
+            
+            // Today's attendance
+            const today = new Date().toISOString().split('T')[0];
+            const todayAtt = attendance.filter(a => a.date === today);
+            document.getElementById('todayAttendance').textContent = todayAtt.length;
+            
+            // Render weekly chart
+            renderWeeklyChart();
+            
+            // Render recent activity
+            renderRecentActivity();
+            
+            // Render division stats
+            renderDivisionStats();
+            
+            // Render top members
+            renderTopMembers();
+        }
+
+        function renderWeeklyChart() {
+            const chart = document.getElementById('weeklyChart');
+            const data = [75, 82, 68, 90, 85, 45, 30];
+            const maxVal = Math.max(...data);
+            
+            chart.innerHTML = data.map((val, i) => {
+                const height = (val / maxVal) * 100;
+                return `
+                    <div class="flex-1 flex flex-col items-center gap-2">
+                        <div class="w-full bg-primary/10 rounded-t relative" style="height: ${height}%">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/30 to-primary/60 rounded-t animate-shimmer"></div>
+                        </div>
+                        <span class="text-xs text-gray-400">${val}%</span>
+                    </div>
+                `;
+            }).join('');
+          }
+
+        function renderRecentActivity() {
+            const activities = [
+                { icon: 'user-plus', text: 'Ahmad Rizky bergabung', time: '5 menit lalu', color: 'primary' },
+                { icon: 'clipboard-check', text: 'Absensi rapat selesai', time: '15 menit lalu', color: 'accent' },
+                { icon: 'calendar-plus', text: 'Event baru ditambahkan', time: '1 jam lalu', color: 'blue-400' },
+                { icon: 'megaphone', text: 'Pengumuman dipublikasikan', time: '2 jam lalu', color: 'amber-400' }
+            ];
+            
+            document.getElementById('recentActivity').innerHTML = activities.map(act => `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-${act.color}/10 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="${act.icon}" class="w-4 h-4 text-${act.color}"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-white truncate">${act.text}</p>
+                        <p class="text-xs text-gray-500">${act.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDivisionStats() {
+            document.getElementById('divisionStats').innerHTML = divisions.slice(0, 5).map(div => `
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-${div.color}/10 flex items-center justify-center">
+                        <i data-lucide="${div.icon}" class="w-5 h-5 text-${div.color}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-sm text-white">${div.name}</span>
+                            <span class="text-sm text-gray-400">${div.members}</span>
+                        </div>
+                        <div class="h-2 bg-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-${div.color}/50 to-${div.color} rounded-full" style="width: ${(div.members / 25) * 100}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTopMembers() {
+            const members = getData('osisMembers').sort((a, b) => b.points - a.points).slice(0, 5);
+            
+            document.getElementById('topMembers').innerHTML = members.map((member, i) => `
+                <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="w-8 h-8 rounded-lg ${i === 0 ? 'bg-amber-500/20' : 'bg-white/5'} flex items-center justify-center">
+                        <span class="text-sm font-bold ${i === 0 ? 'text-amber-400' : 'text-gray-400'}">${i + 1}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-white truncate">${member.name}</p>
+                        <p class="text-xs text-gray-500">${member.division}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-primary">${member.points}</p>
+                        <p class="text-xs text-gray-500">poin</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // ATTENDANCE SYSTEM
+        // ==========================================
+        
+        function showAttendanceModal(type) {
+            const modal = document.getElementById('attendanceModal');
+            const title = document.getElementById('attendanceModalTitle');
+            const content = document.getElementById('attendanceModalContent');
+            
+            if (type === 'qr') {
+                title.textContent = 'Absensi QR Code';
+                content.innerHTML = `
+                    <div class="text-center">
+                        <div class="qr-container inline-block mb-4">
+                            <div class="w-48 h-48 bg-white rounded-lg flex items-center justify-center">
+                                <svg viewBox="0 0 100 100" class="w-40 h-40">
+                                    <rect x="10" y="10" width="20" height="20" fill="#0a0f1a"/>
+                                    <rect x="35" y="10" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="50" y="10" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="70" y="10" width="20" height="20" fill="#0a0f1a"/>
+                                    <rect x="10" y="35" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="30" y="35" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="50" y="35" width="20" height="10" fill="#0a0f1a"/>
+                                    <rect x="80" y="35" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="10" y="50" width="20" height="10" fill="#0a0f1a"/>
+                                    <rect x="40" y="50" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="60" y="50" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="10" y="70" width="20" height="20" fill="#0a0f1a"/>
+                                    <rect x="40" y="70" width="20" height="10" fill="#0a0f1a"/>
+                                    <rect x="70" y="70" width="10" height="10" fill="#0a0f1a"/>
+                                    <rect x="85" y="70" width="5" height="5" fill="#0a0f1a"/>
+                                    <rect x="70" y="85" width="20" height="5" fill="#0a0f1a"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Scan QR Code ini untuk absensi</p>
+                        <p class="text-primary font-mono text-lg mb-4">OSIS-${Date.now().toString(36).toUpperCase()}</p>
+                        <button onclick="simulateAttendance()" class="btn-primary">Simulasi Scan Berhasil</button>
+                    </div>
+                `;
+            } else if (type === 'token') {
+                title.textContent = 'Absensi Token';
+                const token = Math.random().toString(36).substring(2, 8).toUpperCase();
+                content.innerHTML = `
+                    <div class="text-center">
+                        <p class="text-gray-400 text-sm mb-4">Masukkan token absensi</p>
+                        <div class="text-4xl font-mono font-bold text-primary mb-6 tracking-widest">${token}</div>
+                        <input type="text" id="tokenInput" class="input-modern text-center text-2xl tracking-widest mb-4" maxlength="6" placeholder="------">
+                        <button onclick="submitToken()" class="btn-primary w-full">Verifikasi</button>
+                    </div>
+                `;
+            } else {
+                title.textContent = 'Absensi Manual';
+                const members = getData('osisMembers');
+                content.innerHTML = `
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">Pilih Anggota</label>
+                            <select id="manualMember" class="input-modern">
+                                <option value="">Pilih anggota...</option>
+                                ${members.map(m => `<option value="${m.id}">${m.name} - ${m.class}</option>`).join('')}
+                            </select>
+                        </div>
+                        <button onclick="submitManualAttendance()" class="btn-primary w-full">Catat Kehadiran</button>
+                    </div>
+                `;
+            }
+            
+            modal.classList.add('active');
+            lucide.createIcons();
+        }
+
+        function simulateAttendance() {
+            const members = getData('osisMembers');
+            const randomMember = members[Math.floor(Math.random() * members.length)];
+            recordAttendance(randomMember);
+        }
+
+        function submitToken() {
+            const input = document.getElementById('tokenInput').value;
+            if (input.length === 6) {
+                const members = getData('osisMembers');
+                const randomMember = members[Math.floor(Math.random() * members.length)];
+                recordAttendance(randomMember);
+            } else {
+              showToast('Token tidak valid', 'error');
+            }
+        }
+
+        function submitManualAttendance() {
+            const memberId = document.getElementById('manualMember').value;
+            if (memberId) {
+                const members = getData('osisMembers');
+                const member = members.find(m => m.id == memberId);
+                if (member) {
+                    recordAttendance(member);
+                }
+            } else {
+                showToast('Pilih anggota terlebih dahulu', 'error');
+            }
+        }
+
+        function recordAttendance(member) {
+            const attendance = getData('osisAttendance');
+            const now = new Date();
+            const newRecord = {
+                id: Date.now(),
+                memberId: member.id,
+                name: member.name,
+                class: member.class,
+                division: member.division,
+                type: currentAttendanceType,
+                time: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                date: now.toISOString().split('T')[0],
+                status: now.getHours() < 7 ? 'hadir' : 'telat'
+            };
+            
+            attendance.unshift(newRecord);
+            setData('osisAttendance', attendance);
+            
+            closeModal('attendanceModal');
+            showSuccessModal();
+            renderAttendanceTable();
+        }
+
+        function showSuccessModal() {
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('successQuote').textContent = `"${quote}"`;
+            document.getElementById('successModal').classList.add('active');
+            lucide.createIcons();
+        }
+
+        function renderAttendanceTable() {
+            const attendance = getData('osisAttendance').slice(0, 10);
+            const typeLabels = {
+              'rapat_rutin': 'Rapat Rutin',
+                'rapat_mingguan': 'Rapat Mingguan',
+                'piket': 'Piket',
+                'pemilahan': 'Pemilahan',
+                'event': 'Event',
+                'panitia': 'Panitia'
+            };
+            
+            document.getElementById('attendanceTable').innerHTML = attendance.map(att => `
+                <tr class="border-b border-border/50 hover:bg-white/5">
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                                <span class="text-sm font-bold text-primary">${att.name.charAt(0)}</span>
+                            </div>
+                            <span class="text-white text-sm">${att.name}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">${att.class}</td>
+                    <td class="py-3 px-4 text-gray-400 text-sm hidden lg:table-cell">${att.division}</td>
+                    <td class="py-3 px-4">
+                        <span class="badge badge-info text-xs">${typeLabels[att.type] || att.type}</span>
+                    </td>
+                    <td class="py-3 px-4 text-gray-400 text-sm hidden sm:table-cell">${att.time}</td>
+                    <td class="py-3 px-4">
+                        <span class="badge ${att.status === 'hadir' ? 'badge-success' : 'badge-warning'} text-xs">${att.status}</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Attendance type selection
+        document.querySelectorAll('.attendance-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.attendance-type-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.querySelector('i').classList.remove('text-primary');
+                    b.querySelector('i').classList.add('text-gray-400');
+                    b.querySelector('span').classList.remove('text-gray-300');
+                    b.querySelector('span').classList.add('text-gray-400');
+                });
+                this.classList.add('active');
+                this.querySelector('i').classList.remove('text-gray-400');
+                this.querySelector('i').classList.add('text-primary');
+                this.querySelector('span').classList.remove('text-gray-400');
+                this.querySelector('span').classList.add('text-gray-300');
+                currentAttendanceType = this.dataset.type;
+            });
+        });
+
+      // ==========================================
+        // EVENTS MANAGEMENT
+        // ==========================================
+        
+        function renderEventsGrid() {
+            const events = getData('osisEvents');
+            
+            document.getElementById('eventsGrid').innerHTML = events.map(event => `
+                <div class="glass rounded-2xl overflow-hidden card-hover">
+                    <div class="h-32 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                        <i data-lucide="calendar" class="w-12 h-12 text-primary/50"></i>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-start justify-between mb-2">
+                            <h4 class="font-semibold text-white">${event.name}</h4>
+                            <span class="badge ${event.status === 'full' ? 'badge-danger' : 'badge-success'} text-xs">${event.status === 'full' ? 'Penuh' : 'Tersedia'}</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-3">${event.description || ''}</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3 h-3"></i>
+                                ${new Date(event.date).toLocaleDateString('id-ID')}
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                ${event.time}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm">
+                                <span class="text-primary font-semibold">${event.registered}</span>
+                                <span class="text-gray-500">/${event.quota}</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white">
+                                    <i data-lucide="edit" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteEvent(${event.id})" class="p-2 rounded-lg hover:bg-red-500/10 text-gray-400 hover:text-red-400">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function showEventModal() {
+          document.getElementById('eventModal').classList.add('active');
+        }
+
+        document.getElementById('eventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const events = getData('osisEvents');
+            
+            const newEvent = {
+                id: Date.now(),
+                name: formData.get('name'),
+                date: formData.get('date'),
+                time: formData.get('time'),
+                location: formData.get('location'),
+                quota: parseInt(formData.get('quota')),
+                registered: 0,
+                status: 'upcoming',
+                description: formData.get('description')
+            };
+            
+            events.unshift(newEvent);
+            setData('osisEvents', events);
+            
+            closeModal('eventModal');
+            showToast('Event berhasil ditambahkan', 'success');
+            renderEventsGrid();
+            this.reset();
+        });
+
+        function deleteEvent(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus event ini?')) {
+                let events = getData('osisEvents');
+                events = events.filter(e => e.id !== id);
+                setData('osisEvents', events);
+                showToast('Event berhasil dihapus', 'success');
+                renderEventsGrid();
+            }
+        }
+
+        // ==========================================
+        // ANNOUNCEMENTS MANAGEMENT
+        // ==========================================
+        
+        function renderAnnouncementsList() {
+            const announcements = getData('osisAnnouncements');
+            
+            document.getElementById('announcementsList').innerHTML = announcements.map(ann => `
+                <div class="glass rounded-2xl p-4 md:p-6 card-hover">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-2">
+                                ${ann.pinned ? '<span class="badge badge-warning text-xs"><i data-lucide="pin" class="w-3 h-3 mr-1"></i>Pinned</span>' : ''}
+                                <span class="text-gray-500 text-sm">${ann.date}</span>
+                            </div>
+                            <h4 class="font-semibold text-white mb-2">${ann.title}</h4>
+                            <p class="text-gray-400 text-sm">${ann.content}</p>
+                            <p class="text-gray-500 text-xs mt-2">Oleh: ${ann.author}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white">
+                                <i data-lucide="edit" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteAnnouncement(${ann.id})" class="p-2 rounded-lg hover:bg-red-500/10 text-gray-400 hover:text-red-400">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function showAnnouncementModal() {
+            document.getElementById('announcementModal').classList.add('active');
+        }
+
+        document.getElementById('announcementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const announcements = getData('osisAnnouncements');
+            
+            const newAnnouncement = {
+                id: Date.now(),
+                title: formData.get('title'),
+                content: formData.get('content'),
+                pinned: formData.get('pinned') === 'on',
+                date: new Date().toISOString().split('T')[0],
+                author: currentUser ? currentUser.name : 'Admin'
+            };
+            
+            announcements.unshift(newAnnouncement);
+            setData('osisAnnouncements', announcements);
+            
+            closeModal('announcementModal');
+            showToast('Pengumuman berhasil dipublikasikan', 'success');
+            renderAnnouncementsList();
+            this.reset();
+        });
+
+        function deleteAnnouncement(id) {
+          if (confirm('Apakah Anda yakin ingin menghapus pengumuman ini?')) {
+                let announcements = getData('osisAnnouncements');
+                announcements = announcements.filter(a => a.id !== id);
+                setData('osisAnnouncements', announcements);
+                showToast('Pengumuman berhasil dihapus', 'success');
+                renderAnnouncementsList();
+            }
+        }
+
+        // ==========================================
+        // MEMBERS MANAGEMENT
+        // ==========================================
+        
+        function renderMembersTable(filteredMembers = null) {
+            const members = filteredMembers || getData('osisMembers');
+            
+            document.getElementById('membersTable').innerHTML = members.map(member => `
+                <tr class="border-b border-border/50 hover:bg-white/5">
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                                <span class="font-bold text-primary">${member.name.charAt(0)}</span>
+                            </div>
+                            <div>
+                                <p class="text-white text-sm font-medium">${member.name}</p>
+                                <p class="text-gray-500 text-xs">${member.email}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">${member.class}</td>
+                    <td class="py-3 px-4 text-gray-400 text-sm hidden lg:table-cell">${member.division}</td>
+                    <td class="py-3 px-4 hidden md:table-cell">
+                        <span class="badge badge-info text-xs">${member.role}</span>
+                    </td>
+                    <td class="py-3 px-4 hidden sm:table-cell">
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 h-2 bg-dark rounded-full overflow-hidden">
+                                <div class="h-full bg-primary rounded-full" style="width: ${member.attendance}%"></div>
+                            </div>
+                            <span class="text-xs text-gray-400">${member.attendance}%</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="flex gap-1">
+                            <button class="p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                            <button class="p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white">
+                                <i data-lucide="edit" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteMember(${member.id})" class="p-2 rounded-lg hover:bg-red-500/10 text-gray-400 hover:text-red-400">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function showMemberModal() {
+            document.getElementById('memberModal').classList.add('active');
+        }
+
+        document.getElementById('memberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const members = getData('osisMembers');
+            
+            const newMember = {
+                id: Date.now(),
+                name: formData.get('name'),
+                class: formData.get('class'),
+                email: formData.get('email'),
+                division: formData.get('division'),
+                role: formData.get('role'),
+                attendance: 0,
+                points: 0,
+                status: 'active'
+            };
+            
+            members.unshift(newMember);
+            setData('osisMembers', members);
+            
+            closeModal('memberModal');
+            showToast('Anggota berhasil ditambahkan', 'success');
+            renderMembersTable();
+            updateDashboardData();
+            this.reset();
+        });
+
+        function deleteMember(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus anggota ini?')) {
+                let members = getData('osisMembers');
+                members = members.filter(m => m.id !== id);
+                setData('osisMembers', members);
+                showToast('Anggota berhasil dihapus', 'success');
+                renderMembersTable();
+                updateDashboardData();
+              }
+        }
+
+        function searchMembers() {
+            const query = document.getElementById('memberSearch').value.toLowerCase();
+            const members = getData('osisMembers');
+            const filtered = members.filter(m => 
+                m.name.toLowerCase().includes(query) || 
+                m.class.toLowerCase().includes(query) ||
+                m.email.toLowerCase().includes(query)
+            );
+            renderMembersTable(filtered);
+        }
+
+        function filterMembers(division) {
+            const members = getData('osisMembers');
+            if (!division) {
+                renderMembersTable(members);
+            } else {
+                const filtered = members.filter(m => m.role.toLowerCase().includes(division));
+                renderMembersTable(filtered);
+            }
+        }
+
+        // ==========================================
+        // LEADERBOARD
+        // ==========================================
+        
+        function renderLeaderboard() {
+            const members = getData('osisMembers').sort((a, b) => b.points - a.points);
+            
+            // Top 3
+            if (members.length >= 1) {
+                document.getElementById('firstName').textContent = members[0].name;
+                document.getElementById('firstPoints').textContent = members[0].points + ' poin';
+            }
+            if (members.length >= 2) {
+                document.getElementById('secondName').textContent = members[1].name;
+                document.getElementById('secondPoints').textContent = members[1].points + ' poin';
+            }
+            if (members.length >= 3) {
+                document.getElementById('thirdName').textContent = members[2].name;
+                document.getElementById('thirdPoints').textContent = members[2].points + ' poin';
+            }
+            
+            // Rest of leaderboard
+            document.getElementById('leaderboardList').innerHTML = members.slice(3).map((member, i) => `
+                <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+                        <span class="text-sm font-bold text-gray-400">${i + 4}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-white">${member.name}</p>
+                        <p class="text-xs text-gray-500">${member.division} - ${member.role}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-primary">${member.points}</p>
+                        <p class="text-xs text-gray-500">poin</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // GALLERY
+        // ==========================================
+        
+        function renderGalleryManage() {
+            const gallery = getData('osisGallery');
+            const colors = ['primary', 'accent', 'blue-400', 'amber-400', 'purple-400', 'pink-400'];
+            
+            document.getElementById('galleryManageGrid').innerHTML = gallery.map((item, i) => `
+                <div class="glass rounded-xl overflow-hidden card-hover group relative">
+                    <div class="aspect-square bg-gradient-to-br from-${colors[i % colors.length]}/20 to-${colors[(i + 1) % colors.length]}/20 flex items-center justify-center">
+                        <i data-lucide="image" class="w-12 h-12 text-${colors[i % colors.length]}/50"></i>
+                    </div>
+                    <div class="p-3">
+                        <p class="text-sm font-medium text-white truncate">${item.title}</p>
+                        <p class="text-xs text-gray-500">${item.date}</p>
+                    </div>
+                    <div class="absolute inset-0 bg-darker/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                        <button class="p-2 rounded-lg bg-white/10 hover:bg-white/20">
+                            <i data-lucide="eye" class="w-5 h-5 text-white"></i>
+                        </button>
+                        <button onclick="deleteGalleryItem(${item.id})" class="p-2 rounded-lg bg-red-500/20 hover:bg-red-500/30">
+                            <i data-lucide="trash-2" class="w-5 h-5 text-red-400"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function showGalleryModal() {
+            showToast('Fitur upload akan segera tersedia', 'success');
+        }
+
+        function deleteGalleryItem(id) {
+          if (confirm('Apakah Anda yakin ingin menghapus item ini?')) {
+                let gallery = getData('osisGallery');
+                gallery = gallery.filter(g => g.id !== id);
+                setData('osisGallery', gallery);
+                showToast('Item berhasil dihapus', 'success');
+                renderGalleryManage();
+            }
+        }
+
+        // ==========================================
+        // LANDING PAGE
+        // ==========================================
+        
+        function initLandingPage() {
+            // Announcements
+            const announcements = getData('osisAnnouncements');
+            document.getElementById('landingAnnouncements').innerHTML = announcements.slice(0, 3).map(ann => `
+                <div class="glass rounded-2xl p-6 card-hover">
+                    ${ann.pinned ? '<span class="badge badge-warning text-xs mb-3">Pinned</span>' : ''}
+                    <h4 class="font-semibold text-white mb-2">${ann.title}</h4>
+                    <p class="text-gray-400 text-sm mb-4 line-clamp-2">${ann.content}</p>
+                    <div class="flex items-center justify-between text-xs text-gray-500">
+                        <span>${ann.author}</span>
+                        <span>${ann.date}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Events
+            const events = getData('osisEvents');
+            document.getElementById('landingEvents').innerHTML = events.slice(0, 3).map(event => `
+                <div class="glass rounded-2xl overflow-hidden card-hover">
+                    <div class="h-40 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                        <i data-lucide="calendar" class="w-16 h-16 text-primary/30"></i>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="badge ${event.status === 'full' ? 'badge-danger' : 'badge-success'} text-xs">${event.status === 'full' ? 'Penuh' : 'Tersedia'}</span>
+                        </div>
+                        <h4 class="font-semibold text-white mb-2">${event.name}</h4>
+                        <div class="space-y-1 text-sm text-gray-400">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                ${new Date(event.date).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                                ${event.time} WIB
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                ${event.location}
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full mt-4 text-sm">Daftar Sekarang</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Divisions
+            document.getElementById('divisionsGrid').innerHTML = divisions.map(div => `
+                <div class="glass rounded-xl p-4 md:p-6 text-center card-hover">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-${div.color}/10 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="${div.icon}" class="w-6 h-6 md:w-7 md:h-7 text-${div.color}"></i>
+                    </div>
+                    <h4 class="font-semibold text-white text-sm md:text-base mb-1">${div.name}</h4>
+                    <p class="text-gray-500 text-xs md:text-sm">${div.members} anggota</p>
+                </div>
+            `).join('');
+            
+            // Gallery
+            const gallery = getData('osisGallery');
+            const colors = ['primary', 'accent', 'blue-400', 'amber-400', 'purple-400', 'pink-400'];
+            document.getElementById('galleryGrid').innerHTML = gallery.map((item, i) => `
+                <div class="aspect-square glass rounded-xl overflow-hidden card-hover group cursor-pointer">
+                    <div class="w-full h-full bg-gradient-to-br from-${colors[i % colors.length]}/20 to-${colors[(i + 1) % colors.length]}/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                        <i data-lucide="image" class="w-10 h-10 text-${colors[i % colors.length]}/50"></i>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // MOBILE SIDEBAR
+        // ==========================================
+        
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const overlay = document.getElementById('mobileSidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function closeMobileSidebar() {
+          const sidebar = document.getElementById('mobileSidebar');
+            const overlay = document.getElementById('mobileSidebarOverlay');
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        // Initialize mobile sidebar nav
+        document.getElementById('mobileSidebarNav').innerHTML = `
+            <button onclick="showDashboardTab('overview'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="overview">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span>Dashboard</span>
+            </button>
+            <button onclick="showDashboardTab('attendance'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="attendance">
+                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                <span>Absensi</span>
+            </button>
+            <button onclick="showDashboardTab('events'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="events">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                <span>Event</span>
+            </button>
+            <button onclick="showDashboardTab('announcements'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="announcements">
+                <i data-lucide="megaphone" class="w-5 h-5"></i>
+                <span>Pengumuman</span>
+            </button>
+            <button onclick="showDashboardTab('members'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="members">
+                <i data-lucide="users" class="w-5 h-5"></i>
+                <span>Anggota</span>
+            </button>
+            <button onclick="showDashboardTab('leaderboard'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="leaderboard">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+                <span>Leaderboard</span>
+            </button>
+            <button onclick="showDashboardTab('gallery'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="gallery">
+                <i data-lucide="image" class="w-5 h-5"></i>
+                <span>Galeri</span>
+            </button>
+            <button onclick="showDashboardTab('settings'); closeMobileSidebar();" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left hover:bg-white/5 transition-colors" data-tab="settings">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span>Pengaturan</span>
+            </button>
+            <div class="pt-4 mt-4 border-t border-border">
+                <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition-colors">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        `;
+
+        // ========================
+      // MODAL HELPERS
+        // ==========================================
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type} glass`;
+            toast.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}" class="w-5 h-5"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize data
+            initData();
+            
+            // Check for existing session
+            const savedUser = sessionStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserUI();
+            }
+            
+            // Initialize Lucide icons
+            lucide.createIcons();
+            
+            // Initialize landing page
+            initLandingPage();
+            
+            // Set default dashboard tab
+            showDashboardTab('overview');
+            
+            // Smooth scroll for anchor links
+                                  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // Real-time clock update
+        setInterval(() => {
+            const now = new Date();
+            // Update any time-based elements here
+        }, 1000);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
